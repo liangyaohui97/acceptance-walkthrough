@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>验收走查引导报告 · Spotlight Walkthrough Demo</title>
+  <style>
+    :root {
+      --bg-app: #090c12;
+      --bg-panel: #111622;
+      --bg-panel-2: #171d2c;
+      --bg-hover: #1e2638;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-1: #f3f6fc;
+      --text-2: #9aa6be;
+      --text-3: #66738e;
+      --primary: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-1);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      height: 54px;
+      padding: 0 16px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .pill.verdict-warn {
+      background: var(--warn-soft);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .pill.verdict-pass {
+      background: var(--success-soft);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .pill.verdict-fail {
+      background: var(--danger-soft);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      color: var(--text-1);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: rgba(99, 102, 241, 0.55);
+      color: #a5b4fc;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: #4f46e5;
+    }
+    .kbd {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-2);
+    }
+
+    /* Main body */
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 288px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .summary-box {
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-card {
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .stat-num {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+    .stat-pass .stat-num { color: #4ade80; }
+    .stat-warn .stat-num { color: #fbbf24; }
+    .stat-fail .stat-num { color: #f87171; }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-tab {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-tab.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-1);
+      border-color: var(--border-strong);
+    }
+
+    .step-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 8px 5px;
+    }
+    .step-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--text-1);
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .step-item:hover {
+      background: var(--bg-panel-2);
+    }
+    .step-item.active {
+      background: var(--primary-soft);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+    .step-index {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-item.active .step-index {
+      background: var(--primary);
+      color: #fff;
+    }
+    .step-item-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .step-item-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-1);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .step-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.pass { background: var(--success); }
+    .status-dot.warn { background: var(--warn); }
+    .status-dot.fail { background: var(--danger); }
+
+    /* Stage */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 32px 36px;
+      overflow: hidden;
+    }
+
+    /* Screenshot frame */
+    .shot-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: visible;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      background: #0f131c;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .shot-clip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .shot-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Spotlight SVG overlay */
+    .spotlight-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .spotlight-svg.hidden-mask {
+      opacity: 0;
+    }
+
+    /* Highlight ring / label layer */
+    .hl-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .hl-layer.hidden-mask {
+      opacity: 0.15;
+    }
+    .hl-box {
+      position: absolute;
+      border-radius: 8px;
+      border: 2px solid var(--hl-color, #6366f1);
+      box-shadow: 0 0 0 3px var(--hl-glow, rgba(99, 102, 241, 0.28)), 0 0 24px var(--hl-glow, rgba(99, 102, 241, 0.35));
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hl-tag {
+      position: absolute;
+      top: -24px;
+      left: 0;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--hl-color, #6366f1);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .hl-point {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--hl-color, #ef4444);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 4px var(--hl-glow, rgba(239, 68, 68, 0.4));
+    }
+    .hl-point::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 2px solid var(--hl-color, #ef4444);
+      animation: pulse-ring 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+    .hl-point-tag {
+      position: absolute;
+      left: 18px;
+      top: -10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--hl-color, #ef4444);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Before/After badge on image */
+    .mode-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 12, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    /* Coach Mark Popover */
+    .popover {
+      position: fixed;
+      width: 348px;
+      max-width: calc(100vw - 32px);
+      background: rgba(19, 25, 38, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      box-shadow: var(--shadow-popover);
+      padding: 15px 16px 14px;
+      z-index: 30;
+      transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1), top 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .popover-arrow {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #131926;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      transform: rotate(45deg);
+    }
+    .popover[data-place="bottom"] .popover-arrow { top: -7px; left: var(--arrow-offset, 32px); }
+    .popover[data-place="top"] .popover-arrow { bottom: -7px; left: var(--arrow-offset, 32px); transform: rotate(225deg); }
+    .popover[data-place="right"] .popover-arrow { left: -7px; top: var(--arrow-offset, 28px); transform: rotate(-45deg); }
+    .popover[data-place="left"] .popover-arrow { right: -7px; top: var(--arrow-offset, 28px); transform: rotate(135deg); }
+    .popover[data-place="float"] .popover-arrow { display: none; }
+
+    .pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pop-step-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #a5b4fc;
+    }
+    .pop-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .level-tag {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-2);
+    }
+    .status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .status-badge.pass { background: var(--success-soft); color: #4ade80; }
+    .status-badge.warn { background: var(--warn-soft); color: #fbbf24; }
+    .status-badge.fail { background: var(--danger-soft); color: #f87171; }
+
+    .pop-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text-1);
+      margin: 0 0 4px;
+    }
+    .pop-intent {
+      font-size: 12px;
+      color: var(--text-2);
+      margin: 0 0 11px;
+    }
+
+    .check-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .check-row {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+    .check-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-bottom: 2px;
+    }
+    .check-row.actual-fail {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+    .check-row.actual-warn {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    details.evidence {
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 9px;
+    }
+    details.evidence summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-weight: 500;
+      user-select: none;
+    }
+    .evidence-pre {
+      margin: 7px 0 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .pop-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .pop-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .pop-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.2s;
+    }
+    .pop-dot.active {
+      width: 18px;
+      background: var(--primary);
+    }
+
+    /* Bottom bar */
+    .bottombar {
+      height: 36px;
+      padding: 0 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(17, 22, 34, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+    .shortcuts {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .shortcuts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot">W</div>
+        <div class="brand-title" id="report-title"></div>
+        <div class="meta-pills" id="meta-pills"></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="btn-compare" title="切换操作前/操作后截图 (Space)">
+          <span id="compare-label">查看操作后</span>
+          <span class="kbd">Space</span>
+        </button>
+        <button class="btn" id="btn-mask" title="临时隐藏聚光灯蒙版 (H)">
+          <span>隐藏蒙版</span>
+          <span class="kbd">H</span>
+        </button>
+        <button class="btn" id="btn-play" title="自动播放引导">
+          <span id="play-label">自动播放</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="summary-box">
+          <div class="summary-stats" id="summary-stats"></div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">全部步骤</button>
+            <button class="filter-tab" data-filter="issues">仅看异常 (Warn/Fail)</button>
+          </div>
+        </div>
+        <div class="step-list" id="step-list"></div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage" id="stage">
+          <div class="shot-frame" id="shot-frame">
+            <div class="shot-clip">
+              <div class="mode-chip" id="mode-chip" style="display:none;">
+                <span class="dot"></span>
+                <span id="mode-chip-text"></span>
+              </div>
+              <img class="shot-img" id="shot-img" alt="step screenshot" />
+              <svg class="spotlight-svg" id="spotlight-svg" preserveAspectRatio="none">
+                <defs>
+                  <mask id="spotlight-mask"></mask>
+                </defs>
+                <rect x="0" y="0" width="100%" height="100%" fill="rgba(7, 10, 18, 0.68)" mask="url(#spotlight-mask)"></rect>
+              </svg>
+            </div>
+            <div class="hl-layer" id="hl-layer"></div>
+          </div>
+        </div>
+
+        <div class="bottombar">
+          <div id="env-caption"></div>
+          <div class="shortcuts">
+            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 切换步骤</span>
+            <span><kbd class="kbd">Space</kbd> 操作前/后</span>
+            <span><kbd class="kbd">H</kbd> 隐藏蒙版</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating Coach Mark Popover -->
+    <div class="popover" id="popover" data-place="right">
+      <div class="popover-arrow"></div>
+      <div class="pop-head">
+        <span class="pop-step-badge" id="pop-step-badge"></span>
+        <div class="pop-tags">
+          <span class="level-tag" id="pop-level-tag"></span>
+          <span class="status-badge" id="pop-status-badge"></span>
+        </div>
+      </div>
+      <h3 class="pop-title" id="pop-title"></h3>
+      <p class="pop-intent" id="pop-intent"></p>
+      <div class="check-grid">
+        <div class="check-row">
+          <div class="check-label">预期结果</div>
+          <div id="pop-expected"></div>
+        </div>
+        <div class="check-row" id="pop-actual-row">
+          <div class="check-label">实际观测</div>
+          <div id="pop-actual"></div>
+        </div>
+      </div>
+      <details class="evidence" id="pop-evidence-box">
+        <summary>客观证据（日志 / 坐标来源）</summary>
+        <pre class="evidence-pre" id="pop-evidence"></pre>
+      </details>
+      <div class="pop-footer">
+        <div class="pop-dots" id="pop-dots"></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btn-prev">← 上一步</button>
+          <button class="btn primary" id="btn-next">下一步 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 内置模拟截图（SVG Data URI，真实使用时由脚本直接内嵌压缩后的 PNG/WebP 截图）
+    const svgToUri = (svg) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+
+    const SHOTS = {
+      webListBefore: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+          <rect width="1280" height="760" fill="#f8fafc"/>
+          <rect width="220" height="760" fill="#0f172a"/>
+          <rect x="24" y="24" width="32" height="32" rx="8" fill="#6366f1"/>
+          <text x="68" y="46" fill="#fff" font-family="sans-serif" font-size="16" font-weight="700">ShopAdmin</text>
+          <rect x="16" y="92" width="188" height="38" rx="8" fill="#1e293b"/>
+          <text x="34" y="116" fill="#e2e8f0" font-family="sans-serif" font-size="13">订单管理</text>
+          <text x="34" y="164" fill="#94a3b8" font-family="sans-serif" font-size="13">商品库</text>
+          <text x="34" y="206" fill="#94a3b8" font-family="sans-serif" font-size="13">优惠券策略</text>
+          <text x="34" y="248" fill="#94a3b8" font-family="sans-serif" font-size="13">财务对账</text>
+          <rect x="220" y="0" width="1060" height="64" fill="#ffffff"/>
+          <line x1="220" y1="64" x2="1280" y2="64" stroke="#e2e8f0"/>
+          <text x="256" y="40" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="700">订单列表</text>
+          <rect x="1096" y="16" width="148" height="36" rx="8" fill="#4f46e5"/>
+          <text x="1136" y="39" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="600">+ 创建订单</text>
+          <rect x="256" y="92" width="988" height="620" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <rect x="256" y="92" width="988" height="46" rx="12" fill="#f1f5f9"/>
+          <text x="282" y="120" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">订单号</text>
+          <text x="480" y="120" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">商品</text>
+          <text x="760" y="120" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">金额</text>
+          <text x="920" y="120" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">状态</text>
+          <text x="1080" y="120" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">创建时间</text>
+          <g font-family="sans-serif" font-size="13" fill="#1e293b">
+            <text x="282" y="178">ORD-20261127-0891</text><text x="480" y="178">机械键盘 Pro 84</text><text x="760" y="178">¥599.00</text><rect x="920" y="161" width="60" height="24" rx="12" fill="#dcfce7"/><text x="933" y="177" fill="#15803d" font-size="11">已支付</text><text x="1080" y="178" fill="#64748b">16:40:12</text>
+            <line x1="256" y1="202" x2="1244" y2="202" stroke="#f1f5f9"/>
+            <text x="282" y="238">ORD-20261127-0892</text><text x="480" y="238">人体工学鼠标 Air</text><text x="760" y="238">¥199.00</text><rect x="920" y="221" width="60" height="24" rx="12" fill="#fef3c7"/><text x="933" y="237" fill="#b45309" font-size="11">待支付</text><text x="1080" y="238" fill="#64748b">16:52:04</text>
+            <line x1="256" y1="262" x2="1244" y2="262" stroke="#f1f5f9"/>
+            <text x="282" y="298">ORD-20261127-0893</text><text x="480" y="298">Type-C 扩展坞 7合1</text><text x="760" y="298">¥249.00</text><rect x="920" y="281" width="60" height="24" rx="12" fill="#dcfce7"/><text x="933" y="297" fill="#15803d" font-size="11">已支付</text><text x="1080" y="298" fill="#64748b">17:01:33</text>
+          </g>
+        </svg>
+      `),
+      webListAfter: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+          <rect width="1280" height="760" fill="#cbd5e1"/>
+          <rect width="220" height="760" fill="#0f172a" opacity="0.6"/>
+          <rect x="780" y="0" width="500" height="760" fill="#ffffff"/>
+          <text x="816" y="44" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="700">创建新订单</text>
+          <line x1="780" y1="68" x2="1280" y2="68" stroke="#e2e8f0"/>
+          <text x="816" y="110" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">选择商品 SKU</text>
+          <rect x="816" y="122" width="428" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="832" y="147" fill="#0f172a" font-family="sans-serif" font-size="13">人体工学鼠标 Air（默认标准版）</text>
+          <text x="816" y="196" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">优惠券码</text>
+          <rect x="816" y="208" width="428" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="832" y="233" fill="#94a3b8" font-family="sans-serif" font-size="13">输入优惠券，如 VIP20</text>
+          <rect x="816" y="684" width="428" height="44" rx="8" fill="#4f46e5"/>
+          <text x="994" y="711" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="600">提交订单</text>
+        </svg>
+      `),
+      webCouponWarn: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+          <rect width="1280" height="760" fill="#cbd5e1"/>
+          <rect x="780" y="0" width="500" height="760" fill="#ffffff"/>
+          <text x="816" y="44" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="700">创建新订单</text>
+          <line x1="780" y1="68" x2="1280" y2="68" stroke="#e2e8f0"/>
+          <text x="816" y="110" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">选择商品 SKU</text>
+          <rect x="816" y="122" width="428" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="832" y="147" fill="#0f172a" font-family="sans-serif" font-size="13">人体工学鼠标 Air × 1</text>
+          <text x="816" y="196" fill="#475569" font-family="sans-serif" font-size="12" font-weight="600">优惠券码</text>
+          <rect x="816" y="208" width="428" height="40" rx="8" fill="#f0fdf4" stroke="#22c55e"/>
+          <text x="832" y="233" fill="#15803d" font-family="sans-serif" font-size="13" font-weight="600">VIP20（已生效，立减 ¥20）</text>
+          <rect x="816" y="280" width="428" height="118" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+          <text x="836" y="310" fill="#475569" font-family="sans-serif" font-size="13">商品原价：¥219.00　优惠：-¥20.00</text>
+          <text x="836" y="344" fill="#0f172a" font-family="sans-serif" font-size="20" font-weight="700">应付实付：¥199.00</text>
+          <text x="836" y="370" fill="#b45309" font-family="sans-serif" font-size="11.5">提示：本优惠券不可与满减活动叠加，退款时将按实付比例</text>
+          <text x="836" y="386" fill="#b45309" font-family="sans-serif" font-size="11.5">返还（此处略微贴边折行）</text>
+          <rect x="816" y="684" width="428" height="44" rx="8" fill="#4f46e5"/>
+          <text x="994" y="711" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="600">提交订单</text>
+        </svg>
+      `),
+      androidPay: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2280" viewBox="0 0 1080 2280">
+          <rect width="1080" height="2280" fill="#f4f6fa"/>
+          <rect width="1080" height="190" fill="#ffffff"/>
+          <text x="64" y="128" fill="#0f172a" font-family="sans-serif" font-size="46" font-weight="700">确认订单</text>
+          <rect x="44" y="236" width="992" height="320" rx="32" fill="#ffffff"/>
+          <rect x="84" y="284" width="220" height="220" rx="24" fill="#e0e7ff"/>
+          <text x="150" y="408" fill="#4f46e5" font-family="sans-serif" font-size="42" font-weight="700">SKU</text>
+          <text x="340" y="342" fill="#0f172a" font-family="sans-serif" font-size="40" font-weight="700">人体工学鼠标 Air</text>
+          <text x="340" y="404" fill="#64748b" font-family="sans-serif" font-size="32">规格：石墨黑 · 数量 ×1</text>
+          <text x="340" y="484" fill="#ef4444" font-family="sans-serif" font-size="44" font-weight="700">¥199.00</text>
+          <rect x="44" y="600" width="992" height="420" rx="32" fill="#ffffff"/>
+          <text x="88" y="680" fill="#0f172a" font-family="sans-serif" font-size="36" font-weight="700">支付方式</text>
+          <rect x="84" y="726" width="912" height="114" rx="20" fill="#f0fdf4" stroke="#22c55e" stroke-width="4"/>
+          <text x="132" y="796" fill="#15803d" font-family="sans-serif" font-size="36" font-weight="600">● 微信支付（推荐）</text>
+          <rect x="84" y="864" width="912" height="114" rx="20" fill="#f8fafc"/>
+          <text x="132" y="934" fill="#475569" font-family="sans-serif" font-size="36">○ 支付宝</text>
+          <rect x="0" y="2030" width="1080" height="250" fill="#ffffff"/>
+          <line x1="0" y1="2030" x2="1080" y2="2030" stroke="#e2e8f0" stroke-width="3"/>
+          <text x="64" y="2164" fill="#0f172a" font-family="sans-serif" font-size="42">实付：</text>
+          <text x="188" y="2168" fill="#ef4444" font-family="sans-serif" font-size="56" font-weight="700">¥199.00</text>
+          <rect x="650" y="2082" width="374" height="128" rx="64" fill="#4f46e5"/>
+          <text x="742" y="2160" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">立即支付</text>
+        </svg>
+      `),
+      androidRefundFail: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2280" viewBox="0 0 1080 2280">
+          <rect width="1080" height="2280" fill="#0f172a" opacity="0.62"/>
+          <rect x="96" y="740" width="888" height="720" rx="40" fill="#ffffff"/>
+          <text x="164" y="852" fill="#0f172a" font-family="sans-serif" font-size="46" font-weight="700">申请全额退款</text>
+          <text x="164" y="936" fill="#475569" font-family="sans-serif" font-size="34">退款金额将原路退回微信零钱（¥199.00）</text>
+          <rect x="164" y="1000" width="752" height="128" rx="20" fill="#fef2f2" stroke="#ef4444" stroke-width="3"/>
+          <text x="200" y="1076" fill="#b91c1c" font-family="sans-serif" font-size="32" font-weight="600">⚠ 服务异常 (500): refund_token expired</text>
+          <rect x="164" y="1264" width="350" height="118" rx="24" fill="#f1f5f9"/>
+          <text x="294" y="1338" fill="#475569" font-family="sans-serif" font-size="38" font-weight="600">取消</text>
+          <rect x="566" y="1264" width="350" height="118" rx="24" fill="#ef4444"/>
+          <text x="660" y="1338" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="700">确认退款</text>
+        </svg>
+      `),
+      webDetailOverview: svgToUri(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+          <rect width="1280" height="760" fill="#f8fafc"/>
+          <rect width="1280" height="64" fill="#ffffff"/>
+          <line x1="0" y1="64" x2="1280" y2="64" stroke="#e2e8f0"/>
+          <text x="48" y="40" fill="#0f172a" font-family="sans-serif" font-size="18" font-weight="700">← 订单详情 · ORD-20261127-0892</text>
+          <rect x="1116" y="18" width="112" height="30" rx="15" fill="#dcfce7"/>
+          <text x="1146" y="38" fill="#15803d" font-family="sans-serif" font-size="12" font-weight="700">已支付</text>
+          <rect x="48" y="96" width="1184" height="170" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="80" y="138" fill="#64748b" font-family="sans-serif" font-size="13">订单摘要</text>
+          <text x="80" y="184" fill="#0f172a" font-family="sans-serif" font-size="24" font-weight="700">¥199.00</text>
+          <text x="230" y="182" fill="#15803d" font-family="sans-serif" font-size="14">微信支付成功 · 耗时 142ms · Console 0 Errors</text>
+          <text x="80" y="226" fill="#475569" font-family="sans-serif" font-size="13">买家：test_buyer_01　｜　优惠券：VIP20（-¥20.00）　｜　渠道：Android App</text>
+          <rect x="48" y="294" width="1184" height="418" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="80" y="340" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">流转时间线</text>
+          <circle cx="96" cy="392" r="7" fill="#22c55e"/><text x="120" y="397" fill="#1e293b" font-family="sans-serif" font-size="13.5">17:04:10  后台创建订单，绑定优惠券 VIP20</text>
+          <line x1="96" y1="406" x2="96" y2="454" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="96" cy="462" r="7" fill="#22c55e"/><text x="120" y="467" fill="#1e293b" font-family="sans-serif" font-size="13.5">17:04:42  Android 端完成微信支付 ¥199.00</text>
+          <line x1="96" y1="476" x2="96" y2="524" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="96" cy="532" r="7" fill="#ef4444"/><text x="120" y="537" fill="#b91c1c" font-family="sans-serif" font-size="13.5">17:05:11  退款尝试失败（500 refund_token expired）</text>
+        </svg>
+      `)
+    };
+
+    const REPORT_DATA = {
+      schemaVersion: "1.0",
+      title: "订单支付与退款全链路验收",
+      target: {
+        platform: "Web + Android",
+        harness: "AGY / adb",
+        env: "Chrome 131 (1280×760) + Pixel 7 Emulator (API 34)"
+      },
+      summary: {
+        verdict: "fail",
+        notes: "下单与支付主流程通过；优惠券提示存在轻微折行告警；退款提交触发 500 阻断异常。"
+      },
+      steps: [
+        {
+          id: "step-01",
+          group: "Web 后台下单",
+          title: "点击右上角「+ 创建订单」打开下单抽屉",
+          intent: "验证订单列表页主操作按钮可触发新建订单抽屉，且默认表单项正常渲染",
+          action: "click",
+          platformLabel: "Web · viewport_css",
+          screenshot: SHOTS.webListBefore,
+          afterScreenshot: SHOTS.webListAfter,
+          coordSpace: { mode: "viewport_css", viewport: { width: 1280, height: 760 } },
+          highlights: [
+            { kind: "box", x: 1096, y: 16, w: 148, h: 36, label: "点击触发按钮", tone: "primary" }
+          ],
+          expected: "右侧滑出「创建新订单」抽屉，包含 SKU 选择框与优惠券输入框",
+          actual: "抽屉正常滑出，表单字段完整，无控制台报错（按 Space 查看点击后状态）",
+          status: "pass",
+          evidence: [
+            "source: getBoundingClientRect() @ 1280x760 (DPR 2 -> auto-normalized)",
+            "console.errors: 0",
+            "click latency: 38ms"
+          ]
+        },
+        {
+          id: "step-02",
+          group: "Web 后台下单",
+          title: "输入优惠券 VIP20 并校验实付金额重算",
+          intent: "验证优惠券立减 ¥20 计算准确，且风险提示区域排版无遮挡",
+          action: "input + assert",
+          platformLabel: "Web · viewport_css",
+          screenshot: SHOTS.webCouponWarn,
+          coordSpace: { mode: "viewport_css", viewport: { width: 1280, height: 760 } },
+          highlights: [
+            { kind: "box", x: 816, y: 280, w: 428, h: 118, label: "金额重算 & 排版告警", tone: "warn" }
+          ],
+          expected: "原价 ¥219 减 ¥20 后实付 ¥199.00，提示文案单行清晰展示",
+          actual: "金额计算正确（¥199.00），但提示文案在抽屉宽度下折为两行且贴近底部边框",
+          status: "warn",
+          evidence: [
+            "POST /api/coupon/preview -> 200 (86ms) { discount: 2000, payable: 19900 }",
+            "ui_check: text wraps to 2 lines, bottom padding = 4px (< 12px guideline)"
+          ]
+        },
+        {
+          id: "step-03",
+          group: "Android 端支付与退款",
+          title: "手机端核对金额并点击「立即支付」",
+          intent: "验证跨端数据同步：Web 创建的订单在 Android 端金额一致，且可拉起微信支付",
+          action: "tap",
+          platformLabel: "Android · image_px",
+          screenshot: SHOTS.androidPay,
+          coordSpace: { mode: "image_px" },
+          highlights: [
+            { kind: "box", x: 650, y: 2082, w: 374, h: 128, label: "立即支付按钮", tone: "success" }
+          ],
+          expected: "底部实付显示 ¥199.00，点击「立即支付」完成支付回调",
+          actual: "金额一致（¥199.00），点击后支付成功并更新订单状态为已支付",
+          status: "pass",
+          evidence: [
+            "adb exec-out screencap -p -> 1080x2280",
+            "uiautomator bounds: [650,2082][1024,2210]",
+            "POST /api/pay/wechat -> 200 (142ms)"
+          ]
+        },
+        {
+          id: "step-04",
+          group: "Android 端支付与退款",
+          title: "点击弹窗「确认退款」验证退款链路",
+          intent: "验证已支付订单在 5 分钟内申请全额退款是否成功（此处演示 L2 纯点击点降级）",
+          action: "tap (coord)",
+          platformLabel: "Android · image_px",
+          screenshot: SHOTS.androidRefundFail,
+          coordSpace: { mode: "image_px" },
+          highlights: [
+            { kind: "point", x: 741, y: 1323, label: "adb tap (741, 1323)", tone: "danger" }
+          ],
+          expected: "退款接口返回 200，弹窗关闭并提示「退款申请已提交」",
+          actual: "接口返回 HTTP 500（refund_token expired），弹窗内出现红色错误条，退款流程阻断",
+          status: "fail",
+          evidence: [
+            "adb shell input tap 741 1323 (no uiautomator node -> L2 point fallback)",
+            "POST /api/order/refund -> 500 Internal Server Error",
+            "error_code: REFUND_TOKEN_EXPIRED"
+          ]
+        },
+        {
+          id: "step-05",
+          group: "最终状态复核",
+          title: "回到 Web 订单详情页做全页状态核对",
+          intent: "演示 L3 无高亮全图降级：整页检查状态同步与流转时间线完整性",
+          action: "assert",
+          platformLabel: "Web · full-view",
+          screenshot: SHOTS.webDetailOverview,
+          coordSpace: { mode: "normalized" },
+          highlights: [],
+          expected: "订单详情页状态与手机端一致，时间线完整记录支付与失败退款事件",
+          actual: "顶部状态为「已支付」，时间线准确展示了创建、支付成功与退款 500 三条记录，Console 0 报错",
+          status: "pass",
+          evidence: [
+            "L3 full-page visual check (no spotlight cutout)",
+            "console.errors: 0, failed_requests: 0"
+          ]
+        }
+      ]
+    };
+
+    const TONE_MAP = {
+      primary: { color: "#6366f1", glow: "rgba(99, 102, 241, 0.36)" },
+      success: { color: "#22c55e", glow: "rgba(34, 197, 94, 0.36)" },
+      warn:    { color: "#f59e0b", glow: "rgba(245, 158, 11, 0.36)" },
+      danger:  { color: "#ef4444", glow: "rgba(239, 68, 68, 0.4)" }
+    };
+
+    // State
+    let filterMode = "all";
+    let currentStepId = REPORT_DATA.steps[0].id;
+    let showAfter = false;
+    let hideMask = false;
+    let autoPlayTimer = null;
+
+    // Elements
+    const $title = document.getElementById("report-title");
+    const $metaPills = document.getElementById("meta-pills");
+    const $summaryStats = document.getElementById("summary-stats");
+    const $stepList = document.getElementById("step-list");
+    const $stage = document.getElementById("stage");
+    const $shotFrame = document.getElementById("shot-frame");
+    const $shotImg = document.getElementById("shot-img");
+    const $spotlightSvg = document.getElementById("spotlight-svg");
+    const $spotlightMask = document.getElementById("spotlight-mask");
+    const $hlLayer = document.getElementById("hl-layer");
+    const $modeChip = document.getElementById("mode-chip");
+    const $modeChipText = document.getElementById("mode-chip-text");
+    const $envCaption = document.getElementById("env-caption");
+    const $popover = document.getElementById("popover");
+    const $btnCompare = document.getElementById("btn-compare");
+    const $compareLabel = document.getElementById("compare-label");
+    const $btnMask = document.getElementById("btn-mask");
+    const $btnPlay = document.getElementById("btn-play");
+    const $playLabel = document.getElementById("play-label");
+
+    function getVisibleSteps() {
+      if (filterMode === "issues") {
+        return REPORT_DATA.steps.filter(s => s.status === "warn" || s.status === "fail");
+      }
+      return REPORT_DATA.steps;
+    }
+
+    function initHeaderAndSummary() {
+      $title.textContent = REPORT_DATA.title;
+      const verdictMap = {
+        pass: ["验收通过", "verdict-pass"],
+        pass_with_warnings: ["通过（有告警）", "verdict-warn"],
+        fail: ["存在阻断问题", "verdict-fail"]
+      };
+      const [vText, vCls] = verdictMap[REPORT_DATA.summary.verdict] || ["已完成", ""];
+      $metaPills.innerHTML = `
+        <span class="pill">${REPORT_DATA.target.platform}</span>
+        <span class="pill">${REPORT_DATA.target.harness}</span>
+        <span class="pill ${vCls}">${vText}</span>
+      `;
+      $envCaption.textContent = `环境：${REPORT_DATA.target.env}`;
+
+      const counts = { pass: 0, warn: 0, fail: 0 };
+      REPORT_DATA.steps.forEach(s => { if (counts[s.status] !== undefined) counts[s.status]++; });
+      $summaryStats.innerHTML = `
+        <div class="stat-card stat-pass"><div class="stat-num">${counts.pass}</div><div class="stat-label">通过</div></div>
+        <div class="stat-card stat-warn"><div class="stat-num">${counts.warn}</div><div class="stat-label">告警</div></div>
+        <div class="stat-card stat-fail"><div class="stat-num">${counts.fail}</div><div class="stat-label">失败</div></div>
+      `;
+    }
+
+    function renderSidebar() {
+      const steps = getVisibleSteps();
+      let html = "";
+      let lastGroup = null;
+      steps.forEach((step, idx) => {
+        if (step.group && step.group !== lastGroup) {
+          html += `<div class="group-title">${step.group}</div>`;
+          lastGroup = step.group;
+        }
+        const active = step.id === currentStepId ? "active" : "";
+        html += `
+          <button class="step-item ${active}" data-id="${step.id}">
+            <div class="step-index">${idx + 1}</div>
+            <div class="step-item-body">
+              <div class="step-item-title">${step.title}</div>
+              <div class="step-item-meta">
+                <span class="status-dot ${step.status}"></span>
+                <span>${step.action}</span>
+                <span>·</span>
+                <span>${step.platformLabel}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      });
+      $stepList.innerHTML = html;
+      $stepList.querySelectorAll(".step-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentStepId = btn.dataset.id;
+          showAfter = false;
+          renderCurrentStep();
+        });
+      });
+    }
+
+    function normalizeHighlight(hl, step, natW, natH) {
+      const mode = step.coordSpace?.mode || "normalized";
+      let sx = 1, sy = 1;
+      if (mode === "image_px") {
+        sx = 1 / natW;
+        sy = 1 / natH;
+      } else if (mode === "viewport_css" && step.coordSpace.viewport) {
+        sx = 1 / step.coordSpace.viewport.width;
+        sy = 1 / step.coordSpace.viewport.height;
+      }
+      if (hl.kind === "point") {
+        return { ...hl, nx: hl.x * sx, ny: hl.y * sy };
+      }
+      return { ...hl, nx: hl.x * sx, ny: hl.y * sy, nw: hl.w * sx, nh: hl.h * sy };
+    }
+
+    function fitFrameAndDraw(step) {
+      const natW = $shotImg.naturalWidth || 1280;
+      const natH = $shotImg.naturalHeight || 760;
+      const stageRect = $stage.getBoundingClientRect();
+      const maxW = Math.max(320, stageRect.width - 72);
+      const maxH = Math.max(260, stageRect.height - 64);
+      const ratio = Math.min(maxW / natW, maxH / natH, 1);
+      const frameW = Math.round(natW * ratio);
+      const frameH = Math.round(natH * ratio);
+
+      $shotFrame.style.width = `${frameW}px`;
+      $shotFrame.style.height = `${frameH}px`;
+
+      const highlights = showAfter ? [] : (step.highlights || []);
+      const hasHighlights = highlights.length > 0;
+
+      // Build SVG spotlight mask
+      if (!hasHighlights) {
+        $spotlightSvg.style.display = "none";
+        $hlLayer.innerHTML = "";
+      } else {
+        $spotlightSvg.style.display = "block";
+        $spotlightSvg.setAttribute("viewBox", `0 0 ${frameW} ${frameH}`);
+        let maskParts = [`<rect x="0" y="0" width="${frameW}" height="${frameH}" fill="white"/>`];
+        let overlayHtml = "";
+
+        highlights.forEach(hl => {
+          const n = normalizeHighlight(hl, step, natW, natH);
+          const tone = TONE_MAP[hl.tone || step.status] || TONE_MAP.primary;
+          if (n.kind === "point") {
+            const cx = n.nx * frameW;
+            const cy = n.ny * frameH;
+            maskParts.push(`<circle cx="${cx}" cy="${cy}" r="36" fill="black"/>`);
+            overlayHtml += `
+              <div class="hl-point" style="left:${cx}px;top:${cy}px;--hl-color:${tone.color};--hl-glow:${tone.glow};">
+                ${hl.label ? `<div class="hl-point-tag">${hl.label}</div>` : ""}
+              </div>
+            `;
+          } else {
+            const pad = 4;
+            const x = Math.max(0, n.nx * frameW - pad);
+            const y = Math.max(0, n.ny * frameH - pad);
+            const w = Math.min(frameW - x, n.nw * frameW + pad * 2);
+            const h = Math.min(frameH - y, n.nh * frameH + pad * 2);
+            maskParts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="black"/>`);
+            overlayHtml += `
+              <div class="hl-box" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--hl-color:${tone.color};--hl-glow:${tone.glow};">
+                ${hl.label ? `<div class="hl-tag">${hl.label}</div>` : ""}
+              </div>
+            `;
+          }
+        });
+
+        $spotlightMask.innerHTML = maskParts.join("");
+        $hlLayer.innerHTML = overlayHtml;
+      }
+
+      $spotlightSvg.classList.toggle("hidden-mask", hideMask);
+      $hlLayer.classList.toggle("hidden-mask", hideMask);
+
+      // Position Coach Mark Popover smartly
+      positionPopover(step, highlights, natW, natH);
+    }
+
+    function positionPopover(step, highlights, natW, natH) {
+      const frameRect = $shotFrame.getBoundingClientRect();
+      const popRect = $popover.getBoundingClientRect();
+      const popW = popRect.width || 348;
+      const popH = popRect.height || 300;
+      const gap = 18;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (!highlights.length) {
+        // L3 full-image mode or after-screenshot: float cleanly at bottom-right of stage
+        $popover.dataset.place = "float";
+        $popover.style.left = `${Math.max(308, vw - popW - 28)}px`;
+        $popover.style.top = `${Math.max(72, vh - popH - 54)}px`;
+        return;
+      }
+
+      const first = normalizeHighlight(highlights[0], step, natW, natH);
+      const targetRect = first.kind === "point"
+        ? {
+            left: frameRect.left + first.nx * frameRect.width - 24,
+            top: frameRect.top + first.ny * frameRect.height - 24,
+            width: 48,
+            height: 48
+          }
+        : {
+            left: frameRect.left + first.nx * frameRect.width,
+            top: frameRect.top + first.ny * frameRect.height,
+            width: first.nw * frameRect.width,
+            height: first.nh * frameRect.height
+          };
+      targetRect.right = targetRect.left + targetRect.width;
+      targetRect.bottom = targetRect.top + targetRect.height;
+      targetRect.cx = targetRect.left + targetRect.width / 2;
+      targetRect.cy = targetRect.top + targetRect.height / 2;
+
+      // Candidate placements: left, right, bottom, top (pick the one with enough space)
+      const candidates = [
+        {
+          place: "left",
+          space: targetRect.left - 304,
+          left: targetRect.left - popW - gap,
+          top: targetRect.cy - popH / 2
+        },
+        {
+          place: "right",
+          space: vw - targetRect.right - 16,
+          left: targetRect.right + gap,
+          top: targetRect.cy - popH / 2
+        },
+        {
+          place: "bottom",
+          space: vh - targetRect.bottom - 48,
+          left: targetRect.cx - popW / 2,
+          top: targetRect.bottom + gap
+        },
+        {
+          place: "top",
+          space: targetRect.top - 64,
+          left: targetRect.cx - popW / 2,
+          top: targetRect.top - popH - gap
+        }
+      ];
+
+      const chosen = candidates.find(c =>
+        (c.place === "left" || c.place === "right") ? c.space >= popW + gap : c.space >= popH + gap
+      ) || candidates.sort((a, b) => b.space - a.space)[0];
+
+      const clampedLeft = Math.min(vw - popW - 16, Math.max(304, chosen.left));
+      const clampedTop = Math.min(vh - popH - 48, Math.max(66, chosen.top));
+
+      $popover.dataset.place = chosen.place;
+      $popover.style.left = `${Math.round(clampedLeft)}px`;
+      $popover.style.top = `${Math.round(clampedTop)}px`;
+
+      if (chosen.place === "left" || chosen.place === "right") {
+        const arrowY = Math.min(popH - 28, Math.max(20, targetRect.cy - clampedTop - 6));
+        $popover.style.setProperty("--arrow-offset", `${Math.round(arrowY)}px`);
+      } else {
+        const arrowX = Math.min(popW - 28, Math.max(20, targetRect.cx - clampedLeft - 6));
+        $popover.style.setProperty("--arrow-offset", `${Math.round(arrowX)}px`);
+      }
+    }
+
+    function renderCurrentStep() {
+      const steps = getVisibleSteps();
+      let idx = steps.findIndex(s => s.id === currentStepId);
+      if (idx === -1 && steps.length) {
+        idx = 0;
+        currentStepId = steps[0].id;
+      }
+      const step = steps[idx];
+      if (!step) return;
+
+      renderSidebar();
+
+      // Compare button
+      const hasAfter = Boolean(step.afterScreenshot);
+      $btnCompare.disabled = !hasAfter;
+      $btnCompare.classList.toggle("active", hasAfter && showAfter);
+      $compareLabel.textContent = showAfter ? "切回操作前" : "查看操作后";
+
+      if (hasAfter) {
+        $modeChip.style.display = "flex";
+        $modeChipText.textContent = showAfter ? "操作后状态" : "操作前（点击目标）";
+      } else {
+        $modeChip.style.display = "none";
+      }
+
+      // Popover content
+      document.getElementById("pop-step-badge").textContent = `STEP ${idx + 1} / ${steps.length}`;
+      const hlList = step.highlights || [];
+      const levelText = hlList.length === 0 ? "L3 全图" : (hlList[0].kind === "point" ? "L2 点击点" : "L1 精确框选");
+      document.getElementById("pop-level-tag").textContent = levelText;
+
+      const $statusBadge = document.getElementById("pop-status-badge");
+      $statusBadge.className = `status-badge ${step.status}`;
+      $statusBadge.textContent = step.status.toUpperCase();
+
+      document.getElementById("pop-title").textContent = step.title;
+      document.getElementById("pop-intent").textContent = step.intent;
+      document.getElementById("pop-expected").textContent = step.expected;
+      document.getElementById("pop-actual").textContent = step.actual;
+
+      const $actualRow = document.getElementById("pop-actual-row");
+      $actualRow.className = "check-row" + (step.status === "fail" ? " actual-fail" : step.status === "warn" ? " actual-warn" : "");
+
+      const $evBox = document.getElementById("pop-evidence-box");
+      if (step.evidence && step.evidence.length) {
+        $evBox.style.display = "block";
+        $evBox.open = step.status === "fail";
+        document.getElementById("pop-evidence").textContent = step.evidence.join("\n");
+      } else {
+        $evBox.style.display = "none";
+      }
+
+      document.getElementById("pop-dots").innerHTML = steps
+        .map((s, i) => `<span class="pop-dot ${i === idx ? "active" : ""}"></span>`)
+        .join("");
+      document.getElementById("btn-prev").disabled = idx === 0;
+      document.getElementById("btn-next").textContent = idx === steps.length - 1 ? "完成 ✓" : "下一步 →";
+
+      // Load image then fit
+      const src = (showAfter && step.afterScreenshot) ? step.afterScreenshot : step.screenshot;
+      $shotImg.onload = () => fitFrameAndDraw(step);
+      $shotImg.src = src;
+      if ($shotImg.complete) fitFrameAndDraw(step);
+    }
+
+    function go(delta) {
+      const steps = getVisibleSteps();
+      const idx = steps.findIndex(s => s.id === currentStepId);
+      const next = idx + delta;
+      if (next >= 0 && next < steps.length) {
+        currentStepId = steps[next].id;
+        showAfter = false;
+        renderCurrentStep();
+      } else if (next >= steps.length && autoPlayTimer) {
+        toggleAutoPlay();
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        $btnPlay.classList.remove("active");
+        $playLabel.textContent = "自动播放";
+      } else {
+        $btnPlay.classList.add("active");
+        $playLabel.textContent = "停止播放";
+        autoPlayTimer = setInterval(() => go(1), 3200);
+      }
+    }
+
+    // Events
+    document.getElementById("btn-prev").addEventListener("click", () => go(-1));
+    document.getElementById("btn-next").addEventListener("click", () => go(1));
+    $btnCompare.addEventListener("click", () => {
+      if ($btnCompare.disabled) return;
+      showAfter = !showAfter;
+      renderCurrentStep();
+    });
+    $btnMask.addEventListener("click", () => {
+      hideMask = !hideMask;
+      $btnMask.classList.toggle("active", hideMask);
+      $spotlightSvg.classList.toggle("hidden-mask", hideMask);
+      $hlLayer.classList.toggle("hidden-mask", hideMask);
+    });
+    $btnPlay.addEventListener("click", toggleAutoPlay);
+
+    document.querySelectorAll(".filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        filterMode = tab.dataset.filter;
+        showAfter = false;
+        renderCurrentStep();
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      else if (e.key === " " && !$btnCompare.disabled) { e.preventDefault(); $btnCompare.click(); }
+      else if (e.key.toLowerCase() === "h") { e.preventDefault(); $btnMask.click(); }
+    });
+
+    window.addEventListener("resize", () => {
+      const step = getVisibleSteps().find(s => s.id === currentStepId);
+      if (step) fitFrameAndDraw(step);
+    });
+
+    initHeaderAndSummary();
+    renderCurrentStep();
+  </script>
+</body>
+</html>
