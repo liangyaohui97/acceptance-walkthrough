@@ -7,7 +7,7 @@ Use these recipes to capture screenshots and reliable coordinates in whichever e
 ## 1. Web (AGY Browser / Playwright / Puppeteer / Chrome DevTools)
 
 - **Recommended `coordSpace`**: `viewport_css`
-- **Screenshot**: Capture the **viewport** (not `fullPage: true`) when using `getBoundingClientRect()`, so coordinates align 1:1 with the visible viewport regardless of DPR (`1x`, `2x`, `3x`).
+- **Screenshot**: Capture the **viewport** (not `fullPage: true`) right after reading `window.innerWidth` / `window.innerHeight` **on every step**. Never hardcode or reuse a viewport from an earlier step (browser panels and routes can resize). The CLI enforces aspect-ratio parity between `viewport` and the actual screenshot and will fail validation if they drift >3%.
 
 ### Getting L1 `box` + `viewport` in one eval call
 ```js

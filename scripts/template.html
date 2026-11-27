@@ -23,7 +23,7 @@
       --warn-soft: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.15);
-      --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      --shadow-popover: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.12);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -45,7 +45,7 @@
     .app { display: flex; flex-direction: column; height: 100vh; }
 
     .topbar {
-      height: 54px;
+      height: 52px;
       padding: 0 16px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
@@ -58,15 +58,15 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-dot {
-      width: 26px; height: 26px; border-radius: 8px;
+      width: 24px; height: 24px; border-radius: 7px;
       background: linear-gradient(135deg, #6366f1, #38bdf8);
-      display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff;
-      flex-shrink: 0; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      display: grid; place-items: center; font-weight: 700; font-size: 12px; color: #fff;
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta-pills { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
       border-radius: 999px; font-size: 11px; font-weight: 500;
       background: rgba(255, 255, 255, 0.06); color: var(--text-2); border: 1px solid var(--border);
     }
@@ -74,42 +74,52 @@
     .pill.verdict-pass { background: var(--success-soft); color: #4ade80; border-color: rgba(34, 197, 94, 0.3); }
     .pill.verdict-fail { background: var(--danger-soft); color: #f87171; border-color: rgba(239, 68, 68, 0.3); }
 
-    .toolbar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .toolbar { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .btn {
       appearance: none; border: 1px solid var(--border); background: var(--bg-panel-2);
-      color: var(--text-1); padding: 6px 11px; border-radius: 8px; font-size: 12px;
+      color: var(--text-1); padding: 5px 10px; border-radius: 8px; font-size: 12px;
       font-weight: 500; cursor: pointer; display: inline-flex; align-items: center;
-      gap: 6px; transition: all 0.15s ease; font-family: inherit;
+      gap: 5px; transition: all 0.15s ease; font-family: inherit;
     }
     .btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .btn.active { background: var(--primary-soft); border-color: rgba(99, 102, 241, 0.55); color: #a5b4fc; }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover:not(:disabled) { background: #4f46e5; }
+    .icon-btn {
+      appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--text-2); width: 24px; height: 24px; border-radius: 6px;
+      display: grid; place-items: center; cursor: pointer; font-size: 13px; padding: 0;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--text-1); }
     .kbd {
-      font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 4px;
+      font-family: var(--mono); font-size: 10px; padding: 1px 4px; border-radius: 4px;
       background: rgba(255, 255, 255, 0.08); color: var(--text-2);
     }
 
     .main { display: flex; flex: 1; min-height: 0; }
 
     .sidebar {
-      width: 288px; background: var(--bg-panel); border-right: 1px solid var(--border);
+      width: 264px; background: var(--bg-panel); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; flex-shrink: 0;
     }
-    .summary-box { padding: 14px 14px 12px; border-bottom: 1px solid var(--border); }
-    .summary-notes {
-      font-size: 11.5px; color: var(--text-2); margin: 0 0 10px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 9px;
-    }
-    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .stat-card { background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    .stat-num { font-size: 17px; font-weight: 700; line-height: 1.1; }
-    .stat-label { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .summary-box { padding: 12px 12px 10px; border-bottom: 1px solid var(--border); }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .stat-card { background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 700; line-height: 1.1; }
+    .stat-label { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
     .stat-pass .stat-num { color: #4ade80; }
     .stat-warn .stat-num { color: #fbbf24; }
     .stat-fail .stat-num { color: #f87171; }
+
+    .summary-notes {
+      font-size: 11.5px; color: var(--text-2); margin: 0 0 8px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 8px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      cursor: pointer;
+    }
+    .summary-notes.expanded { -webkit-line-clamp: unset; }
 
     .filter-tabs { display: flex; gap: 6px; }
     .filter-tab {
@@ -119,40 +129,36 @@
     }
     .filter-tab.active { background: rgba(255, 255, 255, 0.08); color: var(--text-1); border-color: var(--border-strong); }
 
-    .step-list { flex: 1; overflow-y: auto; padding: 10px; }
+    .step-list { flex: 1; overflow-y: auto; padding: 8px; }
     .group-title {
-      font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 8px 8px 5px;
+      font-size: 10.5px; font-weight: 600; color: var(--text-3);
+      letter-spacing: 0.03em; padding: 8px 8px 4px;
     }
     .step-item {
       width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
-      border-radius: 9px; padding: 9px 10px; margin-bottom: 4px; cursor: pointer;
-      display: flex; align-items: flex-start; gap: 9px; color: var(--text-1);
+      border-radius: 8px; padding: 8px 9px; margin-bottom: 3px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; color: var(--text-1);
       transition: all 0.14s ease; font-family: inherit;
     }
     .step-item:hover { background: var(--bg-panel-2); }
     .step-item.active { background: var(--primary-soft); border-color: rgba(99, 102, 241, 0.45); }
     .step-index {
-      width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.06);
+      width: 20px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, 0.06);
       display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--text-2);
-      flex-shrink: 0; margin-top: 1px;
+      flex-shrink: 0;
     }
     .step-item.active .step-index { background: var(--primary); color: #fff; }
-    .step-item-body { min-width: 0; flex: 1; }
     .step-item-title {
-      font-size: 12.5px; font-weight: 500; color: var(--text-1);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      flex: 1; min-width: 0; font-size: 12.5px; font-weight: 500; color: var(--text-1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .step-item-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; color: var(--text-3); }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .status-dot.pass { background: var(--success); }
     .status-dot.warn { background: var(--warn); }
     .status-dot.fail { background: var(--danger); }
     .status-dot.info { background: #38bdf8; }
 
-    .empty-state {
-      padding: 28px 16px; text-align: center; color: var(--text-2); font-size: 12.5px;
-    }
+    .empty-state { padding: 28px 14px; text-align: center; color: var(--text-2); font-size: 12px; }
 
     .stage-wrap {
       flex: 1; position: relative; display: flex; flex-direction: column; min-width: 0;
@@ -162,7 +168,7 @@
     }
     .stage {
       flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-      padding: 28px 32px 36px; overflow: hidden;
+      padding: 24px 28px 32px; overflow: hidden;
     }
     .shot-frame {
       position: relative; border-radius: 12px; overflow: visible;
@@ -180,8 +186,8 @@
     .hl-box {
       position: absolute; border-radius: 8px;
       border: 2px solid var(--hl-color, #6366f1);
-      box-shadow: 0 0 0 3px var(--hl-glow, rgba(99, 102, 241, 0.28)), 0 0 24px var(--hl-glow, rgba(99, 102, 241, 0.35));
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 0 3px var(--hl-glow, rgba(99, 102, 241, 0.28)), 0 0 22px var(--hl-glow, rgba(99, 102, 241, 0.35));
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hl-tag {
       position: absolute; top: -24px; left: 0; padding: 2px 7px; border-radius: 5px;
@@ -189,7 +195,7 @@
       white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .hl-point {
-      position: absolute; width: 24px; height: 24px; transform: translate(-50%, -50%);
+      position: absolute; width: 22px; height: 22px; transform: translate(-50%, -50%);
       border-radius: 50%; background: var(--hl-color, #ef4444); border: 3px solid #fff;
       box-shadow: 0 0 0 4px var(--hl-glow, rgba(239, 68, 68, 0.4));
     }
@@ -199,7 +205,7 @@
       animation: pulse-ring 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
     }
     .hl-point-tag {
-      position: absolute; left: 18px; top: -10px; padding: 2px 7px; border-radius: 5px;
+      position: absolute; left: 16px; top: -10px; padding: 2px 7px; border-radius: 5px;
       font-size: 11px; font-weight: 600; color: #fff; background: var(--hl-color, #ef4444);
       white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
@@ -210,36 +216,61 @@
 
     .mode-chip {
       position: absolute; top: 12px; left: 12px; z-index: 6; padding: 4px 10px;
-      border-radius: 999px; background: rgba(9, 12, 18, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px; background: rgba(9, 12, 18, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px); font-size: 11px; font-weight: 600; color: #e2e8f0;
       display: flex; align-items: center; gap: 6px;
     }
     .mode-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; }
 
+    /* Draggable & Compact Coach Mark Popover */
     .popover {
-      position: fixed; width: 348px; max-width: calc(100vw - 32px);
-      background: rgba(19, 25, 38, 0.96); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
-      box-shadow: var(--shadow-popover); padding: 15px 16px 14px; z-index: 30;
-      transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1), top 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      position: fixed; width: 312px; max-width: calc(100vw - 32px);
+      background: rgba(17, 22, 34, 0.95); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 13px;
+      box-shadow: var(--shadow-popover); padding: 12px 14px 12px; z-index: 30;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .popover.dragging {
+      transition: none;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), 0 0 0 1.5px rgba(99, 102, 241, 0.65);
+    }
+    .popover.minimized {
+      width: auto;
+      min-width: 260px;
+      max-width: 440px;
+      padding: 8px 12px;
+    }
+    .popover.minimized .pop-body,
+    .popover.minimized .popover-arrow {
+      display: none;
     }
     .popover-arrow {
-      position: absolute; width: 12px; height: 12px; background: #131926;
+      position: absolute; width: 11px; height: 11px; background: #111622;
       border-left: 1px solid rgba(255, 255, 255, 0.14); border-top: 1px solid rgba(255, 255, 255, 0.14);
       transform: rotate(45deg);
     }
-    .popover[data-place="bottom"] .popover-arrow { top: -7px; left: var(--arrow-offset, 32px); }
-    .popover[data-place="top"] .popover-arrow { bottom: -7px; left: var(--arrow-offset, 32px); transform: rotate(225deg); }
-    .popover[data-place="right"] .popover-arrow { left: -7px; top: var(--arrow-offset, 28px); transform: rotate(-45deg); }
-    .popover[data-place="left"] .popover-arrow { right: -7px; top: var(--arrow-offset, 28px); transform: rotate(135deg); }
+    .popover[data-place="bottom"] .popover-arrow { top: -6px; left: var(--arrow-offset, 32px); }
+    .popover[data-place="top"] .popover-arrow { bottom: -6px; left: var(--arrow-offset, 32px); transform: rotate(225deg); }
+    .popover[data-place="right"] .popover-arrow { left: -6px; top: var(--arrow-offset, 28px); transform: rotate(-45deg); }
+    .popover[data-place="left"] .popover-arrow { right: -6px; top: var(--arrow-offset, 28px); transform: rotate(135deg); }
     .popover[data-place="float"] .popover-arrow { display: none; }
 
-    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .pop-step-badge { font-family: var(--mono); font-size: 11px; font-weight: 600; color: #a5b4fc; }
-    .pop-tags { display: flex; align-items: center; gap: 6px; }
-    .level-tag { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.07); color: var(--text-2); }
+    .pop-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: grab; user-select: none;
+    }
+    .popover.dragging .pop-head { cursor: grabbing; }
+    .pop-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .drag-grip { color: var(--text-3); font-size: 12px; letter-spacing: -1px; flex-shrink: 0; }
+    .pop-step-badge { font-family: var(--mono); font-size: 11px; font-weight: 600; color: #a5b4fc; flex-shrink: 0; }
+    .pop-mini-title {
+      display: none; font-size: 12px; font-weight: 600; color: var(--text-1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .popover.minimized .pop-mini-title { display: inline; }
+    .pop-head-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .status-badge {
-      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       text-transform: uppercase; letter-spacing: 0.03em;
     }
     .status-badge.pass { background: var(--success-soft); color: #4ade80; }
@@ -247,43 +278,51 @@
     .status-badge.fail { background: var(--danger-soft); color: #f87171; }
     .status-badge.info { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
 
-    .pop-title { font-size: 14.5px; font-weight: 650; color: var(--text-1); margin: 0 0 4px; }
-    .pop-intent { font-size: 12px; color: var(--text-2); margin: 0 0 11px; }
+    .pop-body { margin-top: 8px; }
+    .pop-title { font-size: 14px; font-weight: 650; color: var(--text-1); margin: 0 0 7px; line-height: 1.35; }
 
-    .check-grid { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
-    .check-row {
-      background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 9px; font-size: 12px;
+    /* Single focused takeaway block */
+    .pop-takeaway {
+      font-size: 12.5px; color: #dbe3f3; line-height: 1.5;
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--primary);
     }
-    .check-label { font-size: 10.5px; font-weight: 600; color: var(--text-3); margin-bottom: 2px; }
-    .check-row.actual-fail { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.25); }
-    .check-row.actual-warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.25); }
+    .pop-takeaway.pass { border-left-color: var(--success); }
+    .pop-takeaway.warn { border-left-color: var(--warn); background: rgba(245, 158, 11, 0.09); color: #fde68a; }
+    .pop-takeaway.fail { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.1); color: #fecaca; }
 
-    details.evidence {
-      margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px;
-      background: rgba(0, 0, 0, 0.22); padding: 6px 9px;
+    /* Secondary details collapsed by default */
+    details.more-info {
+      margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px;
+      background: rgba(0, 0, 0, 0.2); padding: 5px 9px;
     }
-    details.evidence summary { cursor: pointer; font-size: 11.5px; color: var(--text-2); font-weight: 500; user-select: none; }
+    details.more-info summary {
+      cursor: pointer; font-size: 11px; color: var(--text-2); font-weight: 500; user-select: none;
+    }
+    .detail-kv { margin-top: 7px; font-size: 11.5px; color: var(--text-2); }
+    .detail-kv + .detail-kv { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .detail-k { font-size: 10.5px; font-weight: 600; color: var(--text-3); margin-bottom: 2px; }
     .evidence-pre {
-      margin: 7px 0 2px; font-family: var(--mono); font-size: 11px; color: #cbd5e1;
-      white-space: pre-wrap; word-break: break-all; line-height: 1.45; max-height: 150px; overflow-y: auto;
+      margin: 2px 0 0; font-family: var(--mono); font-size: 10.5px; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-all; line-height: 1.45; max-height: 120px; overflow-y: auto;
     }
 
     .pop-footer {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 10px; border-top: 1px solid var(--border);
+      padding-top: 9px; border-top: 1px solid var(--border);
     }
-    .pop-dots { display: flex; gap: 5px; flex-wrap: wrap; max-width: 130px; }
-    .pop-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); transition: all 0.2s; }
-    .pop-dot.active { width: 18px; background: var(--primary); }
+    .pop-dots { display: flex; gap: 4px; flex-wrap: wrap; max-width: 110px; }
+    .pop-dot { width: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); transition: all 0.2s; }
+    .pop-dot.active { width: 15px; background: var(--primary); }
 
     .bottombar {
-      height: 36px; padding: 0 18px; border-top: 1px solid var(--border);
+      height: 34px; padding: 0 16px; border-top: 1px solid var(--border);
       background: rgba(17, 22, 34, 0.85); display: flex; align-items: center;
-      justify-content: space-between; font-size: 11.5px; color: var(--text-3); flex-shrink: 0;
+      justify-content: space-between; font-size: 11px; color: var(--text-3); flex-shrink: 0;
     }
-    .shortcuts { display: flex; align-items: center; gap: 14px; }
-    .shortcuts span { display: inline-flex; align-items: center; gap: 5px; }
+    .shortcuts { display: flex; align-items: center; gap: 12px; }
+    .shortcuts span { display: inline-flex; align-items: center; gap: 4px; }
   </style>
 </head>
 <body>
@@ -296,10 +335,10 @@
       </div>
       <div class="toolbar">
         <button class="btn" id="btn-compare" title="切换操作前/操作后截图 (Space)">
-          <span id="compare-label">查看操作后</span>
+          <span id="compare-label">操作后</span>
           <span class="kbd">Space</span>
         </button>
-        <button class="btn" id="btn-mask" title="临时隐藏聚光灯蒙版 (H)">
+        <button class="btn" id="btn-mask" title="隐藏聚光灯蒙版 (H)">
           <span>隐藏蒙版</span>
           <span class="kbd">H</span>
         </button>
@@ -312,11 +351,11 @@
     <div class="main">
       <aside class="sidebar">
         <div class="summary-box">
-          <p class="summary-notes" id="summary-notes" style="display:none;"></p>
           <div class="summary-stats" id="summary-stats"></div>
+          <p class="summary-notes" id="summary-notes" title="点击展开/收起总结" style="display:none;"></p>
           <div class="filter-tabs">
-            <button class="filter-tab active" data-filter="all">全部步骤</button>
-            <button class="filter-tab" data-filter="issues">仅看异常 (Warn/Fail)</button>
+            <button class="filter-tab active" data-filter="all">全部</button>
+            <button class="filter-tab" data-filter="issues">仅异常</button>
           </div>
         </div>
         <div class="step-list" id="step-list"></div>
@@ -335,7 +374,7 @@
                 <defs>
                   <mask id="spotlight-mask"></mask>
                 </defs>
-                <rect x="0" y="0" width="100%" height="100%" fill="rgba(7, 10, 18, 0.68)" mask="url(#spotlight-mask)"></rect>
+                <rect x="0" y="0" width="100%" height="100%" fill="rgba(7, 10, 18, 0.66)" mask="url(#spotlight-mask)"></rect>
               </svg>
             </div>
             <div class="hl-layer" id="hl-layer"></div>
@@ -345,9 +384,11 @@
         <div class="bottombar">
           <div id="env-caption"></div>
           <div class="shortcuts">
-            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 切换步骤</span>
-            <span><kbd class="kbd">Space</kbd> 操作前/后</span>
-            <span><kbd class="kbd">H</kbd> 隐藏蒙版</span>
+            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 切步</span>
+            <span><kbd class="kbd">Space</kbd> 前/后</span>
+            <span><kbd class="kbd">H</kbd> 蒙版</span>
+            <span><kbd class="kbd">M</kbd> 收起卡片</span>
+            <span>拖动卡片顶部可自由移动</span>
           </div>
         </div>
       </section>
@@ -355,34 +396,34 @@
 
     <div class="popover" id="popover" data-place="right">
       <div class="popover-arrow"></div>
-      <div class="pop-head">
-        <span class="pop-step-badge" id="pop-step-badge"></span>
-        <div class="pop-tags">
-          <span class="level-tag" id="pop-level-tag"></span>
+      <div class="pop-head" id="pop-drag-handle" title="按住拖动位置">
+        <div class="pop-head-left">
+          <span class="drag-grip">⋮⋮</span>
+          <span class="pop-step-badge" id="pop-step-badge"></span>
+          <span class="pop-mini-title" id="pop-mini-title"></span>
+        </div>
+        <div class="pop-head-right">
           <span class="status-badge" id="pop-status-badge"></span>
+          <button class="icon-btn" id="btn-reset-pos" title="恢复自动定位" style="display:none;">↺</button>
+          <button class="icon-btn" id="btn-minimize" title="收起/展开卡片 (M)">−</button>
         </div>
       </div>
-      <h3 class="pop-title" id="pop-title"></h3>
-      <p class="pop-intent" id="pop-intent"></p>
-      <div class="check-grid">
-        <div class="check-row" id="pop-expected-row">
-          <div class="check-label">预期结果</div>
-          <div id="pop-expected"></div>
-        </div>
-        <div class="check-row" id="pop-actual-row">
-          <div class="check-label">实际观测</div>
-          <div id="pop-actual"></div>
-        </div>
-      </div>
-      <details class="evidence" id="pop-evidence-box">
-        <summary>客观证据（日志 / 坐标来源）</summary>
-        <pre class="evidence-pre" id="pop-evidence"></pre>
-      </details>
-      <div class="pop-footer">
-        <div class="pop-dots" id="pop-dots"></div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn" id="btn-prev">← 上一步</button>
-          <button class="btn primary" id="btn-next">下一步 →</button>
+
+      <div class="pop-body">
+        <h3 class="pop-title" id="pop-title"></h3>
+        <div class="pop-takeaway" id="pop-takeaway"></div>
+
+        <details class="more-info" id="pop-more-info">
+          <summary>查看详情与证据</summary>
+          <div id="pop-details-content"></div>
+        </details>
+
+        <div class="pop-footer">
+          <div class="pop-dots" id="pop-dots"></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" id="btn-prev">← 上一步</button>
+            <button class="btn primary" id="btn-next">下一步 →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -398,7 +439,6 @@
       danger:  { color: "#ef4444", glow: "rgba(239, 68, 68, 0.4)" },
       info:    { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.36)" }
     };
-
     const STATUS_TONE = { pass: "primary", warn: "warn", fail: "danger", info: "info" };
 
     function esc(str) {
@@ -415,6 +455,7 @@
     let showAfter = false;
     let hideMask = false;
     let autoPlayTimer = null;
+    let userDraggedPos = null; // { left, top } once user drags the popover
 
     const $title = document.getElementById("report-title");
     const $metaPills = document.getElementById("meta-pills");
@@ -431,6 +472,9 @@
     const $modeChipText = document.getElementById("mode-chip-text");
     const $envCaption = document.getElementById("env-caption");
     const $popover = document.getElementById("popover");
+    const $dragHandle = document.getElementById("pop-drag-handle");
+    const $btnResetPos = document.getElementById("btn-reset-pos");
+    const $btnMinimize = document.getElementById("btn-minimize");
     const $btnCompare = document.getElementById("btn-compare");
     const $compareLabel = document.getElementById("compare-label");
     const $btnMask = document.getElementById("btn-mask");
@@ -461,14 +505,14 @@
       $metaPills.innerHTML = pills.join("");
 
       const envParts = [];
-      if (REPORT_DATA.target?.env) envParts.push(`环境：${REPORT_DATA.target.env}`);
-      if (REPORT_DATA.target?.entry) envParts.push(`入口：${REPORT_DATA.target.entry}`);
-      if (REPORT_DATA.createdAt) envParts.push(`时间：${REPORT_DATA.createdAt}`);
-      $envCaption.textContent = envParts.join("  ·  ");
+      if (REPORT_DATA.target?.env) envParts.push(REPORT_DATA.target.env);
+      if (REPORT_DATA.target?.entry) envParts.push(REPORT_DATA.target.entry);
+      $envCaption.textContent = envParts.join(" · ");
 
       if (REPORT_DATA.summary?.notes) {
-        $summaryNotes.style.display = "block";
+        $summaryNotes.style.display = "-webkit-box";
         $summaryNotes.textContent = REPORT_DATA.summary.notes;
+        $summaryNotes.addEventListener("click", () => $summaryNotes.classList.toggle("expanded"));
       }
 
       const counts = { pass: 0, warn: 0, fail: 0 };
@@ -483,7 +527,7 @@
     function renderSidebar() {
       const steps = getVisibleSteps();
       if (!steps.length) {
-        $stepList.innerHTML = `<div class="empty-state">当前筛选下没有步骤（全部步骤均已通过）。</div>`;
+        $stepList.innerHTML = `<div class="empty-state">当前筛选下没有异常步骤。</div>`;
         return;
       }
       let html = "";
@@ -494,17 +538,11 @@
           lastGroup = step.group;
         }
         const active = step.id === currentStepId ? "active" : "";
-        const subMeta = [step.action, step.platformLabel || step.coordSpace?.mode].filter(Boolean).map(esc).join(" · ");
         html += `
-          <button class="step-item ${active}" data-id="${esc(step.id)}">
+          <button class="step-item ${active}" data-id="${esc(step.id)}" title="${esc(step.title)}">
             <div class="step-index">${idx + 1}</div>
-            <div class="step-item-body">
-              <div class="step-item-title">${esc(step.title)}</div>
-              <div class="step-item-meta">
-                <span class="status-dot ${esc(step.status || "info")}"></span>
-                <span>${subMeta}</span>
-              </div>
-            </div>
+            <div class="step-item-title">${esc(step.title)}</div>
+            <span class="status-dot ${esc(step.status || "info")}"></span>
           </button>
         `;
       });
@@ -538,8 +576,8 @@
       const natW = $shotImg.naturalWidth || 1280;
       const natH = $shotImg.naturalHeight || 760;
       const stageRect = $stage.getBoundingClientRect();
-      const maxW = Math.max(320, stageRect.width - 72);
-      const maxH = Math.max(260, stageRect.height - 64);
+      const maxW = Math.max(320, stageRect.width - 56);
+      const maxH = Math.max(260, stageRect.height - 48);
       const ratio = Math.min(maxW / natW, maxH / natH, 1);
       const frameW = Math.round(natW * ratio);
       const frameH = Math.round(natH * ratio);
@@ -564,7 +602,7 @@
           if (n.kind === "point") {
             const cx = n.nx * frameW;
             const cy = n.ny * frameH;
-            maskParts.push(`<circle cx="${cx}" cy="${cy}" r="36" fill="black"/>`);
+            maskParts.push(`<circle cx="${cx}" cy="${cy}" r="34" fill="black"/>`);
             overlayHtml += `
               <div class="hl-point" style="left:${cx}px;top:${cy}px;--hl-color:${tone.color};--hl-glow:${tone.glow};">
                 ${hl.label ? `<div class="hl-point-tag">${esc(hl.label)}</div>` : ""}
@@ -594,29 +632,56 @@
       positionPopover(step, highlights, natW, natH);
     }
 
+    function clampPopover(left, top) {
+      const popRect = $popover.getBoundingClientRect();
+      const popW = popRect.width || 312;
+      const popH = popRect.height || 180;
+      const minLeft = 276;
+      const maxLeft = Math.max(minLeft, window.innerWidth - popW - 14);
+      const maxTop = Math.max(60, window.innerHeight - popH - 44);
+      return {
+        left: Math.round(Math.min(maxLeft, Math.max(minLeft, left))),
+        top: Math.round(Math.min(maxTop, Math.max(60, top)))
+      };
+    }
+
     function positionPopover(step, highlights, natW, natH) {
+      if (userDraggedPos) {
+        const clamped = clampPopover(userDraggedPos.left, userDraggedPos.top);
+        $popover.dataset.place = "float";
+        $popover.style.left = `${clamped.left}px`;
+        $popover.style.top = `${clamped.top}px`;
+        $btnResetPos.style.display = "grid";
+        return;
+      }
+      $btnResetPos.style.display = "none";
+
       const frameRect = $shotFrame.getBoundingClientRect();
       const popRect = $popover.getBoundingClientRect();
-      const popW = popRect.width || 348;
-      const popH = popRect.height || 300;
-      const gap = 18;
+      const popW = popRect.width || 312;
+      const popH = popRect.height || 200;
+      const gap = 16;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
-      if (!highlights.length) {
+      const first = highlights.length ? normalizeHighlight(highlights[0], step, natW, natH) : null;
+      const hugeBox = first && first.kind === "box" && (first.nw * first.nh > 0.35);
+
+      if (!first || hugeBox) {
+        // Float cleanly at bottom-right so it doesn't sit in the middle of a large target
+        const pos = clampPopover(vw - popW - 22, vh - popH - 50);
         $popover.dataset.place = "float";
-        $popover.style.left = `${Math.max(308, vw - popW - 28)}px`;
-        $popover.style.top = `${Math.max(72, vh - popH - 54)}px`;
+        $popover.style.left = `${pos.left}px`;
+        $popover.style.top = `${pos.top}px`;
         return;
       }
 
-      const first = normalizeHighlight(highlights[0], step, natW, natH);
       const targetRect = first.kind === "point"
         ? {
-            left: frameRect.left + first.nx * frameRect.width - 24,
-            top: frameRect.top + first.ny * frameRect.height - 24,
-            width: 48,
-            height: 48
+            left: frameRect.left + first.nx * frameRect.width - 22,
+            top: frameRect.top + first.ny * frameRect.height - 22,
+            width: 44,
+            height: 44
           }
         : {
             left: frameRect.left + first.nx * frameRect.width,
@@ -630,28 +695,26 @@
       targetRect.cy = targetRect.top + targetRect.height / 2;
 
       const candidates = [
-        { place: "left", space: targetRect.left - 304, left: targetRect.left - popW - gap, top: targetRect.cy - popH / 2 },
-        { place: "right", space: vw - targetRect.right - 16, left: targetRect.right + gap, top: targetRect.cy - popH / 2 },
-        { place: "bottom", space: vh - targetRect.bottom - 48, left: targetRect.cx - popW / 2, top: targetRect.bottom + gap },
-        { place: "top", space: targetRect.top - 64, left: targetRect.cx - popW / 2, top: targetRect.top - popH - gap }
+        { place: "bottom", space: vh - targetRect.bottom - 44, left: targetRect.cx - popW / 2, top: targetRect.bottom + gap },
+        { place: "right",  space: vw - targetRect.right - 14,  left: targetRect.right + gap,   top: targetRect.cy - popH / 2 },
+        { place: "left",   space: targetRect.left - 276,       left: targetRect.left - popW - gap, top: targetRect.cy - popH / 2 },
+        { place: "top",    space: targetRect.top - 60,         left: targetRect.cx - popW / 2, top: targetRect.top - popH - gap }
       ];
 
       const chosen = candidates.find(c =>
         (c.place === "left" || c.place === "right") ? c.space >= popW + gap : c.space >= popH + gap
       ) || candidates.sort((a, b) => b.space - a.space)[0];
 
-      const clampedLeft = Math.min(vw - popW - 16, Math.max(304, chosen.left));
-      const clampedTop = Math.min(vh - popH - 48, Math.max(66, chosen.top));
-
+      const pos = clampPopover(chosen.left, chosen.top);
       $popover.dataset.place = chosen.place;
-      $popover.style.left = `${Math.round(clampedLeft)}px`;
-      $popover.style.top = `${Math.round(clampedTop)}px`;
+      $popover.style.left = `${pos.left}px`;
+      $popover.style.top = `${pos.top}px`;
 
       if (chosen.place === "left" || chosen.place === "right") {
-        const arrowY = Math.min(popH - 28, Math.max(20, targetRect.cy - clampedTop - 6));
+        const arrowY = Math.min(popH - 24, Math.max(18, targetRect.cy - pos.top - 6));
         $popover.style.setProperty("--arrow-offset", `${Math.round(arrowY)}px`);
       } else {
-        const arrowX = Math.min(popW - 28, Math.max(20, targetRect.cx - clampedLeft - 6));
+        const arrowX = Math.min(popW - 24, Math.max(18, targetRect.cx - pos.left - 6));
         $popover.style.setProperty("--arrow-offset", `${Math.round(arrowX)}px`);
       }
     }
@@ -688,19 +751,17 @@
       const hasAfter = Boolean(step.afterScreenshot);
       $btnCompare.disabled = !hasAfter;
       $btnCompare.classList.toggle("active", hasAfter && showAfter);
-      $compareLabel.textContent = showAfter ? "切回操作前" : "查看操作后";
+      $compareLabel.textContent = showAfter ? "切回操作前" : "操作后";
 
       if (hasAfter) {
         $modeChip.style.display = "flex";
-        $modeChipText.textContent = showAfter ? "操作后状态" : "操作前（点击目标）";
+        $modeChipText.textContent = showAfter ? "操作后状态" : "操作前";
       } else {
         $modeChip.style.display = "none";
       }
 
-      document.getElementById("pop-step-badge").textContent = `STEP ${idx + 1} / ${steps.length}`;
-      const hlList = step.highlights || [];
-      const levelText = hlList.length === 0 ? "L3 全图" : (hlList[0].kind === "point" ? "L2 点击点" : "L1 精确框选");
-      document.getElementById("pop-level-tag").textContent = levelText;
+      document.getElementById("pop-step-badge").textContent = `${idx + 1}/${steps.length}`;
+      document.getElementById("pop-mini-title").textContent = step.title || "";
 
       const status = step.status || "info";
       const $statusBadge = document.getElementById("pop-status-badge");
@@ -708,27 +769,30 @@
       $statusBadge.textContent = status.toUpperCase();
 
       document.getElementById("pop-title").textContent = step.title || "";
-      const $intent = document.getElementById("pop-intent");
-      $intent.textContent = step.intent || "";
-      $intent.style.display = step.intent ? "block" : "none";
 
-      const $expRow = document.getElementById("pop-expected-row");
-      $expRow.style.display = step.expected ? "block" : "none";
-      document.getElementById("pop-expected").textContent = step.expected || "";
+      const $takeaway = document.getElementById("pop-takeaway");
+      $takeaway.className = `pop-takeaway ${status}`;
+      $takeaway.textContent = step.actual || step.intent || "已完成该检查点。";
 
-      const $actualRow = document.getElementById("pop-actual-row");
-      $actualRow.style.display = step.actual ? "block" : "none";
-      $actualRow.className = "check-row" + (status === "fail" ? " actual-fail" : status === "warn" ? " actual-warn" : "");
-      document.getElementById("pop-actual").textContent = step.actual || "";
-
+      // Secondary details collapsed by default so the card stays scannable
+      const detailParts = [];
+      if (step.expected) {
+        detailParts.push(`<div class="detail-kv"><div class="detail-k">预期结果</div><div>${esc(step.expected)}</div></div>`);
+      }
+      if (step.intent) {
+        detailParts.push(`<div class="detail-kv"><div class="detail-k">验收意图</div><div>${esc(step.intent)}</div></div>`);
+      }
       const evText = formatEvidence(step.evidence);
-      const $evBox = document.getElementById("pop-evidence-box");
       if (evText) {
-        $evBox.style.display = "block";
-        $evBox.open = status === "fail";
-        document.getElementById("pop-evidence").textContent = evText;
+        detailParts.push(`<div class="detail-kv"><div class="detail-k">客观证据</div><pre class="evidence-pre">${esc(evText)}</pre></div>`);
+      }
+      const $more = document.getElementById("pop-more-info");
+      $more.open = false;
+      if (detailParts.length) {
+        $more.style.display = "block";
+        document.getElementById("pop-details-content").innerHTML = detailParts.join("");
       } else {
-        $evBox.style.display = "none";
+        $more.style.display = "none";
       }
 
       document.getElementById("pop-dots").innerHTML = steps
@@ -764,11 +828,48 @@
         $playLabel.textContent = "自动播放";
       } else {
         $btnPlay.classList.add("active");
-        $playLabel.textContent = "停止播放";
+        $playLabel.textContent = "停止";
         autoPlayTimer = setInterval(() => go(1), 3200);
       }
     }
 
+    function toggleMinimize() {
+      const mini = $popover.classList.toggle("minimized");
+      $btnMinimize.textContent = mini ? "+" : "−";
+      const step = getVisibleSteps().find(s => s.id === currentStepId);
+      if (step) fitFrameAndDraw(step);
+    }
+
+    // Dragging support on popover header
+    let dragState = null;
+    $dragHandle.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const rect = $popover.getBoundingClientRect();
+      dragState = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
+      $popover.classList.add("dragging");
+      $dragHandle.setPointerCapture(e.pointerId);
+    });
+    $dragHandle.addEventListener("pointermove", (e) => {
+      if (!dragState) return;
+      const pos = clampPopover(e.clientX - dragState.dx, e.clientY - dragState.dy);
+      userDraggedPos = pos;
+      $popover.dataset.place = "float";
+      $popover.style.left = `${pos.left}px`;
+      $popover.style.top = `${pos.top}px`;
+      $btnResetPos.style.display = "grid";
+    });
+    $dragHandle.addEventListener("pointerup", () => {
+      if (!dragState) return;
+      dragState = null;
+      $popover.classList.remove("dragging");
+    });
+
+    $btnResetPos.addEventListener("click", () => {
+      userDraggedPos = null;
+      const step = getVisibleSteps().find(s => s.id === currentStepId);
+      if (step) fitFrameAndDraw(step);
+    });
+    $btnMinimize.addEventListener("click", toggleMinimize);
     document.getElementById("btn-prev").addEventListener("click", () => go(-1));
     document.getElementById("btn-next").addEventListener("click", () => go(1));
     $btnCompare.addEventListener("click", () => {
@@ -799,6 +900,7 @@
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
       else if (e.key === " " && !$btnCompare.disabled) { e.preventDefault(); $btnCompare.click(); }
       else if (e.key.toLowerCase() === "h") { e.preventDefault(); $btnMask.click(); }
+      else if (e.key.toLowerCase() === "m") { e.preventDefault(); toggleMinimize(); }
     });
 
     window.addEventListener("resize", () => {

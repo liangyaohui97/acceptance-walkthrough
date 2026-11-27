@@ -186,6 +186,15 @@ function validateManifest(runDir, manifest) {
       const vp = step.coordSpace?.viewport;
       if (!vp || !(vp.width > 0) || !(vp.height > 0)) {
         errors.push(`${prefix}: coordSpace.mode='viewport_css' requires coordSpace.viewport={width, height}.`);
+      } else if (imgDims?.width && imgDims?.height) {
+        const imgRatio = imgDims.width / imgDims.height;
+        const vpRatio = vp.width / vp.height;
+        const drift = Math.abs(imgRatio - vpRatio) / imgRatio;
+        if (drift > 0.03) {
+          errors.push(
+            `${prefix}: viewport (${vp.width}x${vp.height}, ratio ${vpRatio.toFixed(2)}) does not match screenshot (${imgDims.width}x${imgDims.height}, ratio ${imgRatio.toFixed(2)}). Read live window.innerWidth/innerHeight on every step and capture a viewport screenshot, or use highlights: [] (L3).`
+          );
+        }
       }
     }
 
@@ -209,6 +218,11 @@ function validateManifest(runDir, manifest) {
       } else if (mode === "image_px" && imgDims?.width && imgDims?.height) {
         if (hl.x < 0 || hl.x > imgDims.width || hl.y < 0 || hl.y > imgDims.height) {
           errors.push(`${hp}: image_px (${hl.x}, ${hl.y}) outside image bounds ${imgDims.width}x${imgDims.height}.`);
+        }
+      } else if (mode === "viewport_css" && step.coordSpace?.viewport) {
+        const vp = step.coordSpace.viewport;
+        if (hl.x < 0 || hl.x > vp.width || hl.y < 0 || hl.y > vp.height) {
+          errors.push(`${hp}: viewport_css (${hl.x}, ${hl.y}) outside viewport ${vp.width}x${vp.height}.`);
         }
       }
     });

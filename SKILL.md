@@ -78,11 +78,16 @@ Always hand the user the exact path to `report.html` (and `summary.md` when usef
    - **L2 (`point`)**: When you only know the tap/click coordinate (e.g., `adb shell input tap x y`), use `kind: "point"`.
    - **L3 (`highlights: []`)**: When no reliable coordinate exists or you are inspecting a full screen, leave `highlights` empty. **A clean full-screen card is always better than a misaligned box.**
 3. **Pick the native `coordSpace.mode` instead of doing manual DPR math.**
-   - Web DOM rects → `viewport_css` with `viewport: { width, height }` (`window.innerWidth` / `innerHeight`).
+   - Web DOM rects → `viewport_css` with **live** `viewport: { width: window.innerWidth, height: window.innerHeight }` captured on that exact step right before taking a **viewport** (non-fullPage) screenshot. Never hardcode or reuse a previous step's viewport — the CLI rejects any step whose `viewport` aspect ratio drifts >3% from the actual screenshot.
    - Android `adb` / raw screenshot coordinates → `image_px`.
    - Pre-normalized ratios → `normalized` (`0.0` to `1.0`).
-4. **No hallucinated passes.** `actual` must reflect what is visibly rendered in the captured screenshot and observed in logs/network. When a step is `fail` or `warn`, highlight the failing area if possible and attach raw error evidence in `evidence`.
-5. **Pair before/after on high-value transitions.** Use `afterScreenshot` on key button clicks or form submissions so the reviewer can press `Space` to inspect cause and effect in one step.
+4. **Keep copy scannable (anti-wall-of-text).** Humans skim a walkthrough in 30 seconds; the popover only displays `title` and `actual` by default (collapsing `intent`, `expected`, and `evidence` into a details drawer).
+   - `title`: **≤ 18 chars**, state the action or core finding directly (e.g. `积分商品列表缺新建按钮`).
+   - `actual`: **1 concise sentence (≤ 40 chars)** stating the single takeaway or defect. Never dump paragraphs.
+   - `expected` / `intent`: optional, **≤ 25 chars** each; do not repeat `title` or `actual`.
+   - `summary.notes`: **≤ 60 chars**, only the top 1–2 blockers or overall conclusion.
+5. **No hallucinated passes.** `actual` must reflect what is visibly rendered in the captured screenshot and observed in logs/network. When a step is `fail` or `warn`, highlight the failing area if possible and attach raw error evidence in `evidence`.
+6. **Pair before/after on high-value transitions.** Use `afterScreenshot` on key button clicks or form submissions so the reviewer can press `Space` to inspect cause and effect in one step.
 
 ## References
 
